@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Veil portable message record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "kind", "id", "source", "conversationTitle", "role", "agent", "occurredAt", "content", "contentHash", "transformations"],
+  "properties": {
+    "schema": { "const": "veil-memory" },
+    "version": { "const": 1 },
+    "kind": { "const": "message" },
+    "id": { "type": "string", "pattern": "^message-[a-f0-9]{64}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["application", "instanceId", "conversationId", "messageId"],
+      "properties": {
+        "application": { "$ref": "#/$defs/identifier" },
+        "instanceId": { "$ref": "#/$defs/identifier" },
+        "conversationId": { "$ref": "#/$defs/identifier" },
+        "messageId": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "conversationTitle": { "type": "string", "maxLength": 1000 },
+    "role": { "enum": ["user", "assistant"] },
+    "agent": { "anyOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+    "occurredAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+        { "type": "null" }
+      ]
+    },
+    "content": { "type": "string", "minLength": 1, "maxLength": 1048576 },
+    "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "transformations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["secrets-redacted", "history-attachment-omitted"] }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$" }
+  }
+}

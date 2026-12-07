@@ -1,0 +1,19 @@
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#f1ebdd;font-family:"Segoe UI",sans-serif}
+.startup{position:fixed;inset:0;background:#10100f;opacity:1;transition:opacity .35s ease}
+.startup-poster,.startup-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.startup-video{object-fit:contain}
+.startup-brand{position:absolute;left:50%;top:43.5%;transform:translate(-50%,-50%);width:clamp(200px,16.667vw,320px);text-align:center;pointer-events:none}
+.startup-brand svg{display:block;width:100%;height:auto}
+.startup-title{margin:0;color:#f1ebdd;font-size:clamp(26px,2.5vw,48px);font-weight:300;letter-spacing:7px;line-height:1.5;opacity:0}
+.veil-unit{opacity:0;transform:translate(var(--dx),var(--dy))}
+.unit-0{--dx:-18px;--dy:-14px;--delay:.18s}.unit-1{--dx:18px;--dy:-8px;--delay:.30s}.unit-2{--dx:-2px;--dy:21px;--delay:.42s}
+.startup[data-started="true"] .veil-unit{animation:veil-assemble 1.05s cubic-bezier(.2,.8,.2,1) var(--delay) both}
+.startup[data-started="true"] .startup-title{animation:veil-name .6s ease 1.6s both}
+.startup[data-video="fallback"] .veil-unit,.startup[data-video="fallback"] .startup-title{animation:none;opacity:1;transform:none}
+@keyframes veil-assemble{from{opacity:0;transform:translate(var(--dx),var(--dy))}to{opacity:1;transform:translate(0,0)}}
+@keyframes veil-name{from{opacity:0}to{opacity:1}}
+.startup-video{opacity:0}.startup[data-video="playing"] .startup-video{opacity:1}
+.startup-status{position:absolute;bottom:7%;left:10%;right:10%;text-align:center;color:#aaa69f;font-size:14px}
+.startup-skip{position:absolute;bottom:24px;right:28px;border:1px solid #ffffff20;border-radius:18px;padding:8px 14px;background:#141413;color:#aaa69f;cursor:pointer}
+.startup[data-phase="waiting"] .startup-skip{display:none}
+@media(prefers-reduced-motion:reduce){.startup{transition:none}}

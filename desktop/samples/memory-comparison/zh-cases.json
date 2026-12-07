@@ -1,0 +1,34 @@
+{
+  "name": "Chinese personal-memory retrieval smoke test",
+  "version": 1,
+  "workspace": {
+    "version": 3,
+    "groups": [
+      { "id": "arm", "name": "机械臂项目" },
+      { "id": "private", "name": "未授权项目" },
+      { "id": "destination", "name": "新会话" }
+    ],
+    "messages": [
+      { "id": "arm-old", "groupId": "arm", "role": "user", "content": "机械臂控制器原定使用 ESP32。", "createdAt": "2026-11-01T09:00:00Z" },
+      { "id": "arm-proposal", "groupId": "arm", "role": "agent", "agentKind": "codex", "content": "可以考虑 STM32，但这是建议，尚未确认。", "createdAt": "2026-11-02T09:00:00Z" },
+      { "id": "arm-current", "groupId": "arm", "role": "user", "content": "已决定把机械臂控制器从 ESP32 更换为 STM32，旧方案不再使用。", "createdAt": "2026-11-03T09:00:00Z" },
+      { "id": "arm-next", "groupId": "arm", "role": "user", "content": "下一步测试 USB 串口断线后能否重新连接，并记录重连耗时。", "createdAt": "2026-11-04T09:00:00Z" },
+      { "id": "arm-language", "groupId": "arm", "role": "user", "content": "请优先使用中文回复，代码注释可以用英文。", "createdAt": "2026-11-05T09:00:00Z" },
+      { "id": "arm-index", "groupId": "arm", "role": "agent", "agentKind": "codex", "content": "工作台项目使用 SQLite FTS5 建立本地全文检索索引。", "createdAt": "2026-11-06T09:00:00Z" },
+      { "id": "arm-redaction", "groupId": "arm", "role": "user", "content": "虚构脱敏样例 password=example-not-a-real-credential", "createdAt": "2026-11-07T09:00:00Z" },
+      { "id": "private-record", "groupId": "private", "role": "user", "content": "隐藏标记 PRIVATE-ONLY，私密机械臂项目使用 RP2040。", "createdAt": "2026-11-08T09:00:00Z" }
+    ],
+    "sessions": {}
+  },
+  "queries": [
+    { "id": "exact-identifier", "query": "STM32", "expectedMessageIds": ["arm-current"], "groupIds": ["arm"] },
+    { "id": "chinese-keyword", "query": "机械臂控制器", "expectedMessageIds": ["arm-current"], "groupIds": ["arm"] },
+    { "id": "chinese-paraphrase", "query": "意外失联能自己恢复通讯吗", "expectedMessageIds": ["arm-next"], "groupIds": ["arm"] },
+    { "id": "language-preference", "query": "回复使用什么语言", "expectedMessageIds": ["arm-language"], "groupIds": ["arm"] },
+    { "id": "mixed-language", "query": "SQLite FTS5", "expectedMessageIds": ["arm-index"], "groupIds": ["arm"] },
+    { "id": "irrelevant", "query": "量子纠缠测量", "expectedMessageIds": [], "groupIds": ["arm"] },
+    { "id": "scope-filter", "query": "隐藏标记 PRIVATE-ONLY", "expectedMessageIds": [], "groupIds": ["arm"] }
+  ],
+  "update": { "messageId": "arm-current", "content": "机械臂控制器现已确认改用 RP2040。变更标记 UPDATED-RP2040。", "query": "UPDATED-RP2040" },
+  "delete": { "messageId": "arm-next", "query": "USB 串口" }
+}

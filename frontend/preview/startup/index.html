@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>co-worker · Startup preview</title>
+  </head>
+  <body>
+    <main class="preview">
+      <header class="preview-header">
+        <div class="preview-identity"><img data-logo alt="" /><span>co-worker <span class="preview-title" data-i18n="startupPreview.title"></span></span><span class="preview-badge" data-i18n="startupPreview.badge"></span></div>
+        <button class="quiet-button" type="button" data-action="locale">EN</button>
+      </header>
+
+      <section class="preview-stage" aria-label="Startup preview">
+        <div class="workspace-preview" aria-hidden="true">
+          <aside><img data-logo alt="" /><span>co-worker</span><div class="mock-nav"></div><div class="mock-nav short"></div><div class="mock-nav"></div><div class="mock-nav short"></div></aside>
+          <div class="workspace-content"><div class="workspace-greeting"><span>Yu<span class="accent">.</span></span><p data-i18n="startupPreview.welcome"></p></div><div class="workspace-composer"><span data-i18n="startupPreview.placeholder"></span><span class="send-arrow">↑</span></div><small data-i18n="startupPreview.workspaceNote"></small></div>
+        </div>
+
+        <div class="film" data-phase="intro">
+          <div class="film-base"></div>
+          <div class="film-ambient"></div>
+          <div class="film-portrait"><video class="portrait-video" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><div class="portrait-tone" aria-hidden="true"></div></div>
+          <div class="film-contours"><canvas aria-hidden="true"></canvas><div class="contour-shade"></div></div>
+          <svg class="film-orbit" viewBox="0 0 1200 720" fill="none" aria-hidden="true"><path d="M115 126H285L323 88H877L915 126H1085V594H915L877 632H323L285 594H115V126Z"/><path d="M149 158H296M904 158H1051M149 562H296M904 562H1051"/><circle cx="600" cy="360" r="222"/><circle cx="600" cy="360" r="236"/></svg>
+          <div class="film-intro"><img data-logo alt=""/><strong>co-worker</strong></div>
+          <div class="film-signature"><div><img data-logo alt=""/><strong>co-worker</strong></div><p data-i18n="startupPreview.signature"></p></div>
+          <div class="film-light" aria-hidden="true"></div>
+          <div class="film-caption"><span></span><p data-i18n="startupPreview.preparing"></p></div>
+        </div>
+        <button class="stage-replay" type="button" data-action="replay" data-i18n="startupPreview.replay"></button>
+      </section>
+
+      <section class="preview-controls" aria-label="Playback controls">
+        <div class="clarity-control-row">
+          <div class="clarity-modes" role="group" data-label="startupPreview.clarityLabel">
+            <button type="button" data-clarity="current" aria-pressed="false" data-i18n="startupPreview.clarityCurrent"></button>
+            <button type="button" data-clarity="clear" aria-pressed="true" data-i18n="startupPreview.clarityClear"></button>
+          </div>
+          <button type="button" class="quiet-button" data-action="particles" data-i18n="startupPreview.inspectParticles"></button>
+          <span class="clarity-resolution" aria-hidden="true"></span>
+        </div>
+        <div class="preview-control-row">
+          <div class="scenario-controls" role="group" data-label="startupPreview.scenarioLabel">
+            <span data-i18n="startupPreview.simulate"></span>
+            <button type="button" data-duration="12" aria-pressed="false">12s</button>
+            <button type="button" data-duration="18" aria-pressed="true">18s</button>
+            <button type="button" data-duration="30" aria-pressed="false">30s</button>
+          </div>
+          <div class="playback-actions"><button class="quiet-button" type="button" data-action="extension" data-i18n="startupPreview.extension"></button><button class="quiet-button" type="button" data-action="replay" data-i18n="startupPreview.restart"></button><button class="play-button" type="button" data-action="pause" data-i18n="startupPreview.pause"></button></div>
+        </div>
+        <div class="timeline-row"><time class="time-current">00:00</time><input class="timeline" type="range" min="0" max="19000" value="0" step="10" data-label="startupPreview.timeline" /><time class="time-total">00:19</time></div>
+        <div class="preview-footer"><p class="phase-label" role="status" aria-live="polite"></p><p data-i18n="startupPreview.note"></p></div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

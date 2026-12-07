@@ -1,0 +1,92 @@
+.agent-tearing-off { cursor: grabbing !important; user-select: none !important; }
+.agent-tearing-off .sidebar-agent-main { cursor: grabbing !important; }
+.agent-tearing-off .animated-wallpaper-image, .agent-tearing-off .wallpaper-light { animation-play-state: paused !important; }
+.agent-consultation-preview { position: fixed; left: 0; top: 0; z-index: 10000; width: 228px; height: 132px; padding: 17px; pointer-events: none; visibility: hidden; contain: layout style; will-change: transform; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-raised); box-shadow: 0 6px 18px rgb(0 0 0 / .16); color: var(--text); }
+.agent-consultation-preview header { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+.agent-consultation-preview header strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.agent-consultation-preview img { width: 24px; height: 24px; flex-shrink: 0; }
+.agent-consultation-preview span { display: block; margin: 12px 0; font-size: 12px; color: var(--muted); }
+.agent-consultation-preview i { display: block; margin-top: 7px; height: 4px; width: 75%; border-radius: 4px; background: var(--surface-hover); }
+.agent-consultation-preview i:last-child { width: 48%; }
+.agent-consultation-menu { position: fixed; z-index: 10001; padding: 5px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-raised); box-shadow: 0 8px 24px rgb(0 0 0 / .15); }
+.agent-consultation-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 0; border-radius: 9px; color: var(--text); background: transparent; cursor: pointer; font-size: 13px; }
+.agent-consultation-menu button:hover { background: var(--surface-hover); }
+.agent-consultation-menu svg { width: 16px; height: 16px; }
+.consultation-window { position: relative; display: flex; flex-direction: column; width: 100%; height: 100dvh; min-width: 0; color: var(--text); background: var(--bg); font-size: 13px; }
+.consultation-header { display: flex; align-items: center; gap: 8px; padding: 20px 18px 12px; flex: 0 0 auto; }
+.consultation-header > img { width: 28px; height: 28px; margin-right: 3px; }
+.consultation-identity { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.consultation-identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 550; }
+.consultation-identity span { font-size: 11px; color: var(--muted); }
+.consultation-header .icon-button { flex: 0 0 30px; width: 30px; height: 30px; }
+.consultation-pin.selected { color: var(--text); background: var(--surface-hover); }
+.consultation-sessions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px 12px; flex: 0 0 auto; }
+.consultation-sessions > .quiet-select { max-width: 65%; color: var(--muted); font-size: 12px; }
+.consultation-text-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 3px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
+.consultation-text-button svg { width: 14px; height: 14px; }
+.consultation-text-button:hover { color: var(--text); }
+.consultation-text-button:disabled { opacity: .4; cursor: default; }
+.consultation-messages { flex: 1 1 0; min-height: 0; padding: 20px 24px 12px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; outline: none; }
+.consultation-message { min-width: 0; margin: 0 0 30px; overflow-wrap: anywhere; }
+.consultation-message.user { display: flex; justify-content: flex-end; }
+.consultation-question-group { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 92%; min-width: 0; }
+.consultation-question { width: fit-content; max-width: 100%; padding: 9px 14px; border-radius: 18px; background: color-mix(in srgb, var(--surface-active) 78%, transparent); font-size: 14px; line-height: 1.6; }
+.consultation-question .markdown-body > :last-child { margin-bottom: 0; }
+.consultation-message .response-status { margin-bottom: 16px; }
+.consultation-message .message-answer:empty { display: none; }
+.consultation-reply-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 28px; }
+.consultation-reply-actions .icon-button { width: 28px; height: 28px; }
+.consultation-reply-actions > button { opacity: .65; }
+.consultation-message:hover .consultation-reply-actions > button, .consultation-message:focus-within .consultation-reply-actions > button { opacity: 1; }
+.consultation-system { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.consultation-empty { min-height: 65%; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 20px 10px; color: var(--muted); }
+.consultation-empty > img { width: 42px; height: 42px; margin-bottom: 20px; }
+.consultation-empty h1 { margin: 0 0 10px; color: var(--text); font-size: 19px; font-weight: 500; line-height: 1.5; }
+.consultation-empty p { max-width: 280px; margin: 0; font-size: 13px; line-height: 1.8; }
+.consultation-composer-area { flex: 0 0 auto; padding: 8px 18px 12px; }
+.consultation-composer { padding: 12px 14px 10px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.consultation-composer:focus-within { border-color: var(--border-strong); }
+.consultation-composer textarea { display: block; field-sizing: content; width: 100%; min-height: 48px; max-height: min(180px, 25vh); overflow: auto; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 14px; line-height: 1.6; }
+.consultation-composer textarea::placeholder { color: var(--faint); }
+.consultation-composer-tools { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.consultation-window .consultation-composer-tools .agent-model-popover { left: auto; right: 0; }
+.consultation-composer-tools > span { display: flex; align-items: center; gap: 5px; flex: 1; font-size: 11px; color: var(--muted); }
+.consultation-permission > svg { flex: 0 0 auto; }
+.consultation-permission-select.quiet-select { min-width: 0; max-width: 100%; min-height: 28px; padding: 3px 5px; border: 0; background: transparent; color: var(--muted); font-size: 11px; }
+.consultation-permission-select.quiet-select:hover:not(:disabled), .consultation-permission-select.quiet-select.is-open { background: var(--surface-hover); color: var(--text); }
+.consultation-permission-select.quiet-select > svg { width: 12px; height: 12px; }
+.consultation-permission-error { margin: 6px 4px; font-size: 11px; line-height: 1.6; color: var(--warning); }
+.consultation-composer svg { width: 16px; height: 16px; }
+.consultation-send { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); cursor: pointer; }
+.consultation-send:disabled { opacity: .25; cursor: default; }
+.consultation-send.is-stop { background: var(--surface-hover); color: var(--text); }
+.consultation-attach { width: 28px; height: 28px; color: var(--muted); }
+.consultation-attach:disabled { opacity: .3; cursor: default; }
+.consultation-composer.is-dragging { border-color: var(--focus-ring); background: var(--surface-hover); }
+.consultation-image-strip { display: flex; gap: 9px; overflow-x: auto; padding: 4px 4px 10px; max-height: 94px; }
+.consultation-image-item { position: relative; flex: 0 0 66px; height: 66px; }
+.consultation-image-item.is-file { flex: 0 0 220px; display: flex; align-items: center; }
+.consultation-message-files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; }
+.message-document-entry { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.message-document-entry > .message-document-attachment { flex: 1; min-width: 0; }
+.consultation-image-thumb { display: grid; place-items: center; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: var(--surface-hover); color: var(--muted); cursor: pointer; }
+.consultation-image-thumb { width: 66px; height: 66px; }
+.consultation-image-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.consultation-image-remove { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-raised); color: var(--text); cursor: pointer; }
+.consultation-image-remove svg { width: 12px; height: 12px; }
+.consultation-image-note { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.consultation-window.has-image-preview .consultation-messages { overflow: hidden; }
+.consultation-footer-note { display: block; margin-top: 8px; text-align: center; color: var(--faint); font-size: 10px; }
+.consultation-context { display: flex; align-items: flex-start; gap: 8px; padding: 2px 6px 12px; color: var(--muted); font-size: 12px; }
+.consultation-context details { flex: 1; min-width: 0; }
+.consultation-context summary { cursor: pointer; }
+.consultation-context summary span { margin-left: 8px; color: var(--faint); font-size: 11px; }
+.consultation-context blockquote { margin: 10px 0 0; padding: 0 0 0 12px; max-height: 120px; overflow: auto; border-left: 1px solid var(--border); white-space: pre-wrap; line-height: 1.7; }
+.consultation-context .icon-button { width: 24px; height: 24px; }
+.consultation-error { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 0 6px; color: var(--danger); font-size: 12px; line-height: 1.6; }
+.consultation-error button { border: 0; background: transparent; color: inherit; cursor: pointer; }
+.consultation-error svg { width: 14px; height: 14px; }
+.consultation-latest { position: absolute; bottom: 180px; right: 28px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface-raised); color: var(--text); box-shadow: 0 2px 8px rgb(0 0 0 / .1); cursor: pointer; }
+.consultation-latest svg { width: 16px; height: 16px; }
+.consultation-window button:focus-visible, .agent-consultation-menu button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media(max-width: 400px) { .consultation-header { gap: 5px; padding-inline: 14px; } .consultation-messages { padding-inline: 18px; } .consultation-composer-area { padding-inline: 12px; } }

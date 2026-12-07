@@ -1,0 +1,49 @@
+/* Embedded Harness only. Keep native control, code and overlay surface tokens intact.
+   Layout classes belong to the current native UI; unknown future layouts keep their
+   original backgrounds rather than making arbitrary panels transparent. */
+html, body, #root { background: transparent !important; }
+.pI_x6G_frame, .pI_x6G_centerCol, .pI_x6G_rightbarCol,
+.wSkVaW_root, .wSkVaW_embeddedBody,
+.pI_x6G_sidebarCol .hHd-Xa_root, ._boot_u7vgf_3,
+._tabHost_6nhg2_162:not(._float_6nhg2_156), ._emptyTabHost_6nhg2_143 {
+  background: transparent !important;
+}
+.pI_x6G_sidebarCol { background: rgb(20 20 22 / 18%) !important; }
+/* Preserve the native composer gradient and bottom-row surface. The sticky
+   composer covers scrolled replies, so making either surface transparent lets
+   history show through beneath the input and status controls. Native layout
+   already measures composer height and reserves its scroll clearance. */
+
+/* Match the host reading hierarchy without changing native disclosure/following. */
+.Sixlwa_bubble {
+  padding: 9px 15px !important;
+  border-radius: 18px !important;
+  background: color-mix(in srgb, var(--dsw-specific-bubble) 78%, transparent) !important;
+}
+.hWmORq_root { font-size: 15px !important; line-height: 1.75 !important; }
+.hWmORq_body p > strong:only-child { font-weight: 500 !important; }
+.l_V-RG_root {
+  height: auto !important;
+  min-height: 24px;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+  font-size: 12px !important;
+}
+.lcKema_thinkBody {
+  color: var(--dsw-alias-label-tertiary) !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+.hWmORq_actions { margin-top: 10px !important; }
+.EvIC1a_runningDivider { display: none !important; }
+/* Workspace grouping extends the native Modal; no list replacement or blur. */
+.veil-workspace-picker { display: flex; flex-direction: column; gap: 4px; max-height: min(52vh, 420px); overflow-y: auto; }
+.veil-workspace-target { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 12px; color: inherit; background: transparent; text-align: left; font: inherit; cursor: pointer; transition: background-color 120ms ease; }
+.veil-workspace-target:hover, .veil-workspace-target:focus-visible { background: light-dark(rgba(0,0,0,.045), rgba(255,255,255,.07)); }
+.veil-workspace-target:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.veil-workspace-target:disabled { cursor: default; opacity: .5; }
+.veil-workspace-target-text { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.veil-workspace-target-text > span, .veil-workspace-target-text > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.veil-workspace-target small { font-size: 12px; opacity: .65; }
+.veil-workspace-error { color: var(--ds-text-error, #be5555); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .veil-workspace-target { transition: none; } }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">co-worker app icon</title>
+  <desc id="desc">Connected white c shapes and a coral dot on a rounded carbon background.</desc>
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="#1B1C1E" />
+  <g transform="translate(80 188) scale(9)">
+    <path d="M39 22C35 18 30 16 24 17C12 19 9 34 14 46C18 56 29 60 40 54M69 22C65 18 60 16 54 17C42 19 39 34 44 46C48 56 59 60 70 54" stroke="#F7F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="85.5" cy="54" r="4.8" fill="#EF5A45" />
+  </g>
+</svg>

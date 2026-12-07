@@ -1,0 +1,18 @@
+{
+  "en": {
+    "harnessCopy.selection": "Copy selection",
+    "harnessCopy.turn": "Copy full turn as Markdown",
+    "harnessCopy.report": "Copy Markdown report (without outer fence)",
+    "harnessCopy.failed": "Could not copy this reply",
+    "harnessCopy.unavailable": "The completed reply is unavailable. Please try again after it finishes.",
+    "harnessCopy.noReport": "No unambiguous, complete Markdown report was found. Use Copy full turn as Markdown to preserve the original reply."
+  },
+  "zh": {
+    "harnessCopy.selection": "复制选中文字",
+    "harnessCopy.turn": "复制本轮完整回复（Markdown 原文）",
+    "harnessCopy.report": "复制 Markdown 报告（去掉外层包装）",
+    "harnessCopy.failed": "未能复制这条回复",
+    "harnessCopy.unavailable": "暂时无法读取完整回复，请在回复完成后重试。",
+    "harnessCopy.noReport": "未找到边界明确、完整的 Markdown 报告。可以选择“复制本轮完整回复”，保留原始内容。"
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: veil-media:; media-src 'self' veil-media:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#f3f6f8" />
+    <style>
+      html { background: #f3f6f8; color-scheme: light; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) { background: #181818; color-scheme: dark; }
+      }
+      html[data-theme="dark"] { background: #181818; color-scheme: dark; }
+    </style>
+    <title>Veil</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="./logos/veil-favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logos/veil-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./logos/veil-favicon.png" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

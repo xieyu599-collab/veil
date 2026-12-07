@@ -1,0 +1,193 @@
+.system-settings-page {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: transparent;
+}
+
+.system-settings-body {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 24px clamp(24px, 4vw, 62px) 0;
+  container-name: settings-content;
+  container-type: inline-size;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+}
+
+.settings-tabs button {
+  min-height: 48px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settings-tabs button.active {
+  border-bottom-color: var(--text-soft);
+  color: var(--text);
+}
+
+.settings-tabs svg {
+  width: 17px;
+  height: 17px;
+}
+
+.settings-panel {
+  min-height: 0;
+  overflow: auto;
+  padding: 24px 0 40px;
+}
+
+.general-settings-panel {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.general-interface-settings { display: grid; gap: 12px; }
+
+@container settings-content (min-width: 820px) {
+  .general-interface-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5cqw, 72px); }
+  .general-interface-settings .general-settings-row { display: grid; align-content: start; justify-content: start; gap: 12px; padding: 6px 0 0; }
+  .general-interface-settings .choice-segmented { justify-self: start; }
+}
+
+.general-settings-panel::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.general-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 0;
+}
+
+.general-settings-row:first-child {
+  padding-top: 6px;
+}
+
+.general-settings-copy {
+  min-width: 0;
+}
+
+.general-settings-copy h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.general-settings-copy p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.wallpaper-switch {
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-active);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.wallpaper-switch span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-soft);
+  transition: transform var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+
+.wallpaper-switch[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.wallpaper-switch[aria-checked="true"] span {
+  background: var(--accent-contrast);
+  transform: translateX(18px);
+}
+
+.wallpaper-switch:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Shared segmented choice: one selected option, same look in every mode. */
+.choice-segmented {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--surface-hover);
+}
+
+.choice-segmented button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.choice-segmented button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.choice-segmented button:hover:not(.active) {
+  color: var(--text);
+}
+
+.choice-segmented button.active {
+  background: var(--surface-raised);
+  box-shadow: var(--elev-1);
+  color: var(--text);
+}
+
+.server-workspace-page .system-settings-body {
+  padding: 12px clamp(12px, 2vw, 28px) 14px;
+}
+.server-workspace-page .settings-tabs { gap: 22px; }
+.server-workspace-page .settings-tabs button { min-height: 40px; }

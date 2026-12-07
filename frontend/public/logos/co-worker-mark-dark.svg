@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">co-worker mark for dark backgrounds</title>
+  <desc id="desc">Two connected, rounded c shapes and a coral dot represent working together.</desc>
+  <path d="M39 22C35 18 30 16 24 17C12 19 9 34 14 46C18 56 29 60 40 54M69 22C65 18 60 16 54 17C42 19 39 34 44 46C48 56 59 60 70 54" stroke="#F7F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="85.5" cy="54" r="4.8" fill="#EF5A45" />
+</svg>

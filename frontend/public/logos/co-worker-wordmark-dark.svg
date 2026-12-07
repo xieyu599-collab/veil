@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 72" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">co-worker for dark backgrounds</title>
+  <desc id="desc">The co-worker name with two connected c shapes and a coral dot.</desc>
+  <path d="M39 22C35 18 30 16 24 17C12 19 9 34 14 46C18 56 29 60 40 54M69 22C65 18 60 16 54 17C42 19 39 34 44 46C48 56 59 60 70 54" stroke="#F7F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="85.5" cy="54" r="4.8" fill="#EF5A45" />
+  <text x="108" y="53" fill="#F7F8FA" font-family="Segoe UI, Arial, sans-serif" font-size="43" font-weight="650" letter-spacing="-1.5">co-worker</text>
+</svg>

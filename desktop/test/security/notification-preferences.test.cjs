@@ -1,0 +1,17 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const { NotificationPreferences } = require('../../src/shell/notification-preferences.cjs')
+
+test('notification reply-preview preference defaults on and persists a strict boolean', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'veil-notify-preference-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const filename = path.join(root, 'settings', 'notification-preferences.json')
+  const store = new NotificationPreferences(filename)
+  assert.deepEqual(store.get(), { showReplyPreviews: true })
+  assert.deepEqual(store.save({ showReplyPreviews: false }), { showReplyPreviews: false })
+  assert.deepEqual(new NotificationPreferences(filename).get(), { showReplyPreviews: false })
+  assert.throws(() => store.save({ showReplyPreviews: true, secret: true }), /NOTIFICATION_PREFERENCES_INVALID/)
+})
